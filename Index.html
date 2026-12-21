@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6f0e0">
+<title>Casa Limona · Cool drinks for cool people</title>
+<meta name="description" content="Casa Limona, una esquinita bonita en Coatepeque, Guatemala. Matcha, clouds y café.">
+<style>
+:root{--wine:#8f1d22;--cream:#f6f0e0;--brown:#3b2418;--card:#fffaf0;--sage:#a9c27a;--lime:#e6ee6a;--sky:#bfe0f5;color-scheme:light}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,Segoe UI,sans-serif;background:var(--cream);color:var(--brown);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-x:hidden}
+body.lock{overflow:hidden}
+.serif{font-family:Georgia,"Times New Roman",serif}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--cream) 85%,transparent);backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:800;letter-spacing:.14em;font-size:.8rem}
+.brand svg{width:44px;height:44px;animation:rot 24s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.search{display:flex;align-items:center;background:var(--card);border-radius:99px;height:40px;width:40px;overflow:hidden;transition:width .4s cubic-bezier(.3,1.4,.5,1);box-shadow:0 2px 10px #3b241818}
+.search:focus-within,.search.has{width:min(230px,56vw)}
+.search svg{flex:none;width:40px;height:20px}
+.search input{border:0;outline:0;background:none;color:inherit;font:inherit;width:100%;padding-right:14px;min-width:0}
+.hero{display:grid;gap:6px;padding:20px 20px 10px;text-align:center;justify-items:center}
+.hero .eye{font-size:.72rem;letter-spacing:.3em;font-weight:800;color:var(--wine)}
+.hero h1{font-family:Georgia,serif;font-size:clamp(2.4rem,11vw,4.6rem);line-height:.98;font-weight:900;font-style:italic;color:var(--wine)}
+.hero p{max-width:30ch;opacity:.8;margin:4px 0 12px}
+.cta{border:0;cursor:pointer;font:inherit;font-weight:800;padding:14px 28px;border-radius:99px;background:var(--wine);color:#fff;box-shadow:0 10px 24px #8f1d2255;transition:scale .15s}
+.cta:active{scale:.95}
+.stage{perspective:800px;height:250px;width:200px;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none}
+.stack{position:relative;width:130px;height:169px;transform-style:preserve-3d}
+.stack svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stack .sl:first-child svg{filter:drop-shadow(0 24px 16px #3b241855)}
+.sticker{display:inline-block;font-size:.62rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:8px;background:var(--lime);color:var(--brown);transform:rotate(-4deg)}
+.sticker.s2{background:var(--sky);transform:rotate(3deg)}
+.pills{position:relative;display:flex;gap:4px;margin:22px 16px 8px;padding:5px;background:var(--card);border-radius:99px;width:max-content;max-width:calc(100% - 32px);overflow-x:auto;scrollbar-width:none;box-shadow:0 2px 10px #3b241818}
+.pills button{position:relative;z-index:1;border:0;background:none;color:inherit;font:inherit;font-weight:700;padding:9px 16px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.pills button[aria-pressed=true]{color:#fff}
+.slider{position:absolute;top:5px;bottom:5px;left:0;width:0;background:var(--wine);border-radius:99px;transition:transform .4s cubic-bezier(.3,1.3,.5,1),width .4s}
+h2{font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:1.7rem;padding:22px 20px 4px}
+h2 small{font-family:ui-rounded,system-ui,sans-serif;font-style:normal;font-size:.7rem;letter-spacing:.2em;opacity:.6;margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px;padding:12px 16px 8px}
+.scene{perspective:700px}
+.card{position:relative;background:var(--card);border-radius:24px;padding:14px 12px 14px;transform-style:preserve-3d;transition:transform .3s ease-out,box-shadow .3s;box-shadow:0 8px 20px #3b24181a;cursor:pointer;touch-action:pan-y;text-align:center}
+.card.live{transition:none}
+.art{height:128px;display:grid;place-items:center;transform:translateZ(48px);pointer-events:none}
+.art svg{width:84px;height:109px;filter:drop-shadow(0 14px 8px #3b241840)}
+.card h3{font-family:Georgia,serif;font-size:1.05rem;margin-top:8px;transform:translateZ(20px);pointer-events:none}
+.card .sub{font-size:.78rem;opacity:.7;transform:translateZ(14px);pointer-events:none}
+.price{margin-top:6px;font-weight:900;color:var(--wine);transform:translateZ(24px);pointer-events:none}
+.card .sticker{position:absolute;top:10px;left:8px;transform:translateZ(34px) rotate(-6deg)}
+.heart{position:absolute;top:4px;right:4px;width:42px;height:42px;border:0;background:none;cursor:pointer;transform:translateZ(36px)}
+.heart svg{width:26px;height:26px}
+.heart .fill{transition:transform .8s cubic-bezier(.3,1.2,.4,1)}
+.heart.on .fill{transform:translateY(-26px)}
+.heart:active svg{scale:.8}
+.sk{height:230px;border-radius:24px;background:linear-gradient(100deg,#3b24180d 30%,#fff8 50%,#3b24180d 70%) var(--card);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.empty{padding:8px 20px;opacity:.7;grid-column:1/-1}
+.dessert{margin:20px 16px;padding:34px 20px;border-radius:28px;background:var(--brown);color:var(--cream);text-align:center}
+.dessert .serif{font-size:1.4rem;font-style:italic;margin:10px 0 14px}
+.loc{margin:20px 16px;padding:22px;border-radius:24px;background:var(--wine);color:#fff;text-align:center}
+.loc b{display:block;font-family:Georgia,serif;font-style:italic;font-size:1.25rem;margin-bottom:4px}
+.loc a{color:#fff;font-weight:800}
+footer{padding:20px 20px 60px;text-align:center;font-size:.8rem;opacity:.7}
+#ov{position:fixed;inset:0;z-index:40;background:#3b241866;backdrop-filter:blur(6px);display:grid;align-items:end;justify-items:center;opacity:0;pointer-events:none;transition:opacity .3s}
+#ov.open{opacity:1;pointer-events:auto}
+#sh{width:min(440px,100%);max-height:94dvh;overflow:auto;background:var(--cream);border-radius:32px 32px 0 0;padding:18px 22px calc(24px + env(safe-area-inset-bottom));text-align:center;transition:transform .5s cubic-bezier(.2,1.1,.3,1),opacity .3s;position:relative}
+#cl{position:absolute;top:12px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:var(--card);font-size:1.2rem;cursor:pointer;color:inherit}
+#mh{position:absolute;top:12px;left:10px}
+#sh h3{font-family:Georgia,serif;font-size:1.8rem;font-style:italic;color:var(--wine)}
+#msub{font-weight:700;opacity:.7;margin-bottom:8px}
+#mdesc{font-size:.92rem;opacity:.85;margin:8px 0}
+.tog{position:relative;display:flex;background:var(--card);border-radius:99px;padding:4px;margin:14px auto 6px;width:max-content;max-width:100%;box-shadow:inset 0 0 0 1px #3b241822}
+.tog button{position:relative;z-index:1;border:0;background:none;font:inherit;font-weight:700;font-size:.85rem;padding:9px 16px;cursor:pointer;color:inherit;border-radius:99px}
+.tog button[aria-pressed=true]{color:#fff}
+.thumb{position:absolute;top:4px;bottom:4px;left:4px;background:var(--wine);border-radius:99px;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.thumb.sq{animation:sq .45s}
+@keyframes sq{40%{scale:1.3 .75}100%{scale:1 1}}
+#mprice{font-family:Georgia,serif;font-size:2.2rem;font-weight:900;margin-top:8px}
+#mnote{font-size:.78rem;opacity:.65;min-height:1.2em}
+#ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:var(--card);padding:16px;border-radius:22px;box-shadow:0 10px 40px #0004;display:none;font-size:.85rem}
+#ck.show{display:block}
+#ck p{margin-bottom:12px}
+#ck div{display:flex;gap:8px}
+#ck button{flex:1;border:0;font:inherit;font-weight:800;padding:11px;border-radius:99px;cursor:pointer}
+#ck .a{background:var(--wine);color:#fff}#ck .b{background:#3b241814;color:inherit}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#8f1d22"/><defs><path id="cp" d="M50 50m-33 0a33 33 0 1 1 66 0a33 33 0 1 1-66 0"/></defs><text font-size="11.5" font-weight="700" fill="#f6f0e0" letter-spacing="2.4" font-family="Georgia,serif"><textPath href="#cp">CASA LIMONA · CASA LIMONA ·</textPath></text><path d="M50 30l3 14 14 3-14 3-3 14-3-14-14-3 14-3z" fill="#f6f0e0"/></svg><span>CASA LIMONA</span></div>
+  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar en la carta…" autocomplete="off" maxlength="40" aria-label="Buscar en la carta"></label>
+</header>
+
+<section class="hero">
+  <span class="eye">COATEPEQUE · GUATEMALA</span>
+  <h1>Cool drinks<br>for cool people</h1>
+  <div class="stage" id="hs"><div class="stack" id="hst"></div></div>
+  <p>Una esquinita bonita para tu matcha, tu cloud y tus ratos de calma.</p>
+  <button class="cta" id="cta">Ver la carta</button>
+</section>
+
+<div class="pills" id="pills" role="group" aria-label="Categorías"><div class="slider" id="sl"></div></div>
+
+<h2 id="carta">Menú <small>DE LA CASA</small></h2>
+<div class="grid" id="grid" aria-live="polite"></div>
+
+<div class="dessert"><span class="sticker s2">Hecho con cariño</span><div class="serif">Pregunta por nuestros postres del día ♡</div><span class="sticker">Abrir en caso de antojo</span></div>
+
+<h2>Tus favoritos</h2>
+<div class="grid" id="fav"><div class="empty" id="emp">Toca el corazón de cualquier bebida y se guardará aquí.</div></div>
+
+<div class="loc"><b>Casa Limona</b>Una esquinita bonita en Coatepeque, Guatemala<br><br><a href="https://www.instagram.com/casa.limona" target="_blank" rel="noopener noreferrer">@casa.limona en Instagram</a></div>
+
+<footer>© Casa Limona · Todos los derechos reservados</footer>
+
+<div id="ov" aria-hidden="true"><div id="sh" role="dialog" aria-modal="true" aria-labelledby="mname">
+  <button id="cl" aria-label="Cerrar">✕</button><div id="mh"></div>
+  <div class="stage" id="ms" style="margin:10px auto 0"><div class="stack" id="mst"></div></div>
+  <span id="mtag"></span>
+  <h3 id="mname"></h3><div id="msub"></div>
+  <p id="mdesc"></p>
+  <div class="tog" id="tg"></div>
+  <div id="mprice"></div><div id="mnote"></div>
+</div></div>
+
+<div id="ck" role="dialog" aria-label="Cookies y privacidad">
+  <p>Usamos solo almacenamiento esencial para recordar tus favoritos en este dispositivo. No rastreamos ni compartimos tus datos. Tú decides.</p>
+  <div><button class="b" id="ckN">Solo esencial</button><button class="a" id="ckY">Entendido</button></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* Datos temporales: en la siguiente fase vienen de Supabase y se editan desde el admin */
+var MENU=[
+ {id:"cf1",c:"Café",n:"Americano",s:"12 oz · caliente",d:"Espresso largo, limpio y directo.",z:[["12 oz",10]],hot:1,L:["#4a2a18","#2a1710"],f:"#c58a52"},
+ {id:"cf2",c:"Café",n:"Cappuccino",s:"12 oz · caliente",d:"Espresso con leche texturizada y espuma suave.",z:[["12 oz",12]],hot:1,L:["#9a6a42","#4a2a18"],f:"#f4ead6"},
+ {id:"cf3",c:"Café",n:"Iced Caramel Latte",s:"16 oz",d:"Espresso, leche fría y caramelo sobre hielo.",z:[["16 oz",25]],L:["#f1dfc2","#d4a064"],f:"#f4ead6"},
+ {id:"cf4",c:"Café",n:"Iced Vainilla Latte",s:"16 oz",d:"Latte helado con vainilla, suave y cremoso.",z:[["16 oz",25]],L:["#f7eed6","#dcb67c"],f:"#f4ead6"},
+ {id:"cb1",c:"Café",n:"Cold Brew Artesanal",s:"Preparado por Oscar",d:"72 horas de infusión en frío para resaltar lo mejor del café.",z:[],t:"72 h de infusión",L:["#e9a935","#d98a1c"],f:"#f6d98a"},
+ {id:"cl1",c:"Clouds",n:"Pistacho Cloud",s:"Cloud",d:"Café con crema de pistacho y nube de espuma.",z:[["16 oz",38],["12 oz",34]],t:"In my coffee era",L:["#c4d58a","#e6c79d"],f:"#fffaf0",foam:1},
+ {id:"cl2",c:"Clouds",n:"Tiramisú Cloud",s:"Cloud",d:"Sabor a tiramisú con cacao y espuma cremosa.",z:[["16 oz",38],["12 oz",34]],L:["#5a3524","#2a1710"],f:"#f4ead6",foam:1},
+ {id:"cl3",c:"Clouds",n:"Mocka Cloud",s:"Cloud",d:"Chocolate y café con nube de cacao.",z:[["16 oz",38],["12 oz",34]],L:["#7a4a2c","#3a2013"],f:"#8a5a3a",foam:1},
+ {id:"cl4",c:"Clouds",n:"Cinnamon Cloud",s:"Cloud",d:"Canela, café y una nube cremosa.",z:[["16 oz",38],["12 oz",34]],L:["#4a2a1a","#2a1710"],f:"#f4ead6",foam:1},
+ {id:"m1",c:"Matcha",n:"Matcha Latte",s:"Matcha",d:"Matcha con leche. Elige ceremonial o vainilla.",z:[["Ceremonial",34],["Vainilla",30]],t:"Matcha before drama",L:["#bcd49a","#a9c27a"],f:"#e3eccf",foam:1},
+ {id:"m2",c:"Matcha",n:"Strawberry Matcha",s:"Matcha",d:"Matcha con fresa en el fondo.",z:[["16 oz",38],["12 oz",34]],L:["#bcd49a","#a9c27a"],f:"#e3eccf",x:"berry",foam:1},
+ {id:"m3",c:"Matcha",n:"Mango Matcha",s:"Matcha",d:"Matcha con trozos de mango.",z:[["16 oz",38],["12 oz",34]],L:["#bcd49a","#a9c27a"],f:"#e3eccf",x:"mango",foam:1},
+ {id:"m4",c:"Matcha",n:"Ube Cloud Matcha",s:"Matcha",d:"Nube de ube sobre matcha.",z:[["16 oz",38],["12 oz",34]],L:["#bba6e3","#a9c27a"],f:"#cdbcee",foam:1},
+ {id:"m5",c:"Matcha",n:"Coconut Cloud Matcha",s:"Matcha Club",d:"Matcha con nube de coco.",z:[["16 oz",32]],t:"Matcha Club",L:["#a9c27a","#f6f0e0"],f:"#fffaf0"},
+ {id:"m6",c:"Matcha",n:"Berryrose Matcha Cloud",s:"De temporada",d:"Matcha cremosa con vainilla, rosas y fresa, coronada con fresa fresca.",z:[],t:"Temporada",L:["#c4d89a","#a9c27a"],f:"#e3eccf",x:"berry"},
+ {id:"f1",c:"Frutales",n:"Coconut Cloud Mango",s:"Cloud",d:"Mango tropical con nube de coco.",z:[["16 oz",32]],t:"Ahora, no después",L:["#fff4a8","#f6c933"],f:"#fffaf0"},
+ {id:"f2",c:"Frutales",n:"Pink Bliss",s:"Bebida fría",d:"Fresca, rosada y con mucho hielo.",z:[["16 oz",28]],L:["#f4b3b6","#f08a98"],f:"#fde3e3"},
+ {id:"f3",c:"Frutales",n:"Mistick Dragonfruit",s:"Pitahaya",d:"Pitahaya intensa y refrescante.",z:[["16 oz",28]],t:"Not for sharing",L:["#9b4a9c","#5b2a6e"],f:"#c58ac9"}
+];
+var CATS=["Todo","Café","Clouds","Matcha","Frutales"],cat="Todo",term="",favs=[],uid=0;
+var $=function(i){return document.getElementById(i)};
+function ls(a,k,v){try{if(a==="g")return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+try{favs=JSON.parse(ls("g","cl_favs")||"[]").filter(function(x){return typeof x==="string"})}catch(e){favs=[]}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function q(n){return n==null?"Consultar":"Q"+n}
+function cup(it){var u="c"+(uid++),L=it.L,h=84/L.length,s="";
+ L.forEach(function(c,i){s+='<rect x="0" y="'+(40+i*h)+'" width="100" height="'+(h+1)+'" fill="'+c+'"/>'});
+ if(it.x==="berry")for(var i=0;i<6;i++)s+='<circle cx="'+(26+i*9.5)+'" cy="116" r="4.6" fill="#8a1c3a"/>';
+ if(it.x==="mango")for(var j=0;j<5;j++)s+='<rect x="'+(24+j*11)+'" y="110" width="8" height="8" rx="2" fill="#f6b92b"/>';
+ s+='<path d="M10 34Q20 24 30 31Q40 23 50 30Q62 23 72 30Q82 25 90 34L90 48L10 48Z" fill="'+it.f+'"/>';
+ s+='<text x="50" y="84" text-anchor="middle" font-family="Georgia,serif" font-size="6.5" font-weight="700" fill="#fff" fill-opacity=".9">CASA</text><text x="50" y="91" text-anchor="middle" font-family="Georgia,serif" font-size="6.5" font-weight="700" fill="#fff" fill-opacity=".9">LIMONA</text>';
+ var P="M10 22L90 22L80 122Q79 127 74 127L26 127Q21 127 20 122Z";
+ return '<svg viewBox="0 0 100 130"><defs><clipPath id="'+u+'"><path d="'+P+'"/></clipPath></defs><g clip-path="url(#'+u+')"><rect width="100" height="130" fill="#fff" fill-opacity=".55"/>'+s+'</g><path d="'+P+'" fill="none" stroke="#3b2418" stroke-opacity=".3" stroke-width="2"/><ellipse cx="50" cy="22" rx="41" ry="4" fill="#fff" fill-opacity=".7" stroke="#3b2418" stroke-opacity=".3" stroke-width="2"/>'+(it.hot?'':'<path d="M60 2L52 90" stroke="#8f1d22" stroke-width="5" stroke-linecap="round" clip-path="url(#'+u+'b)"/>')+'</svg>'}
+function from(it){var p=null;it.z.forEach(function(z){if(p==null||z[1]<p)p=z[1]});return p}
+function heart(it){var u="h"+(uid++),h=el("button","heart"+(favs.indexOf(it.id)>-1?" on":""));
+ h.setAttribute("aria-label","Favorito: "+it.n);
+ var D="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z";
+ h.innerHTML='<svg viewBox="0 0 24 24"><defs><clipPath id="'+u+'"><path d="'+D+'"/></clipPath></defs><g clip-path="url(#'+u+')"><rect class="fill" x="0" y="26" width="24" height="26" fill="#d92d4a"/></g><path d="'+D+'" fill="none" stroke="#d92d4a" stroke-width="2"/></svg>';
+ h.addEventListener("click",function(e){e.stopPropagation();var i=favs.indexOf(it.id);if(i>-1)favs.splice(i,1);else favs.push(it.id);ls("s","cl_favs",JSON.stringify(favs));h.classList.toggle("on");renderFav()});
+ return h}
+function card(it){var s=el("div","scene"),c=el("div","card");c.tabIndex=0;c.setAttribute("role","button");c.setAttribute("aria-label",it.n+", ver detalle");
+ if(it.t)c.appendChild(el("span","sticker"+(it.id.length%2?" s2":""),it.t));
+ c.appendChild(heart(it));
+ var a=el("div","art");a.innerHTML=cup(it);c.appendChild(a);
+ c.appendChild(el("h3",0,it.n));c.appendChild(el("div","sub",it.s));
+ c.appendChild(el("div","price",it.z.length?(it.z.length>1?"desde ":"")+q(from(it)):"Consultar"));
+ tilt(c);var open=function(){openM(it,c)};c.addEventListener("click",open);c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+ s.appendChild(c);return s}
+function tilt(c){var lx=0,lt=0;
+ c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,n=performance.now(),v=Math.min(Math.abs(e.clientX-lx)/Math.max(n-lt,1),2);lx=e.clientX;lt=n;c.classList.add("live");
+  c.style.transform="rotateY("+x*24+"deg) rotateX("+-y*24+"deg) scale("+(1.03+v*.03)+")";c.style.boxShadow=-x*26+"px "+(16-y*20)+"px 30px #3b241833"});
+ function rs(){c.classList.remove("live");c.style.transform="";c.style.boxShadow=""}
+ c.addEventListener("pointerleave",rs);c.addEventListener("pointerup",rs);c.addEventListener("pointercancel",rs)}
+function match(i){return(cat==="Todo"||i.c===cat)&&(!term||(i.n+" "+i.d+" "+i.c).toLowerCase().indexOf(term)>-1)}
+function render(){var g=$("grid");g.replaceChildren();var l=MENU.filter(match);
+ if(!l.length)g.appendChild(el("div","empty","No encontramos eso. Prueba otra búsqueda 🍋"));
+ l.forEach(function(i){g.appendChild(card(i))})}
+function renderFav(){var g=$("fav");[].slice.call(g.children).forEach(function(n){if(n.id!=="emp")n.remove()});
+ var l=MENU.filter(function(i){return favs.indexOf(i.id)>-1});$("emp").style.display=l.length?"none":"block";l.forEach(function(i){g.appendChild(card(i))})}
+function skeleton(){var g=$("grid");g.replaceChildren();for(var i=0;i<6;i++)g.appendChild(el("div","sk"))}
+/* giro 3D con inercia */
+function spin(stack,it,auto){stack.replaceChildren();for(var i=-2;i<=2;i++){var d=el("div","sl");d.style.cssText="position:absolute;inset:0;transform:translateZ("+i*5+"px)";d.innerHTML=cup(it);stack.appendChild(d)}
+ var a=-18,v=auto?.5:0,drag=false,lx=0,raf=0,st=stack.parentNode;
+ function loop(){if(!drag){a+=v;v+=((auto?.5:0)-v)*.03}stack.style.transform="rotateX(-6deg) rotateY("+a+"deg)";raf=requestAnimationFrame(loop)}
+ st.onpointerdown=function(e){drag=true;lx=e.clientX;try{st.setPointerCapture(e.pointerId)}catch(x){}};
+ st.onpointermove=function(e){if(!drag)return;var dx=e.clientX-lx;lx=e.clientX;a+=dx*.8;v=dx*.6};
+ st.onpointerup=st.onpointercancel=function(){drag=false};
+ loop();return function(){cancelAnimationFrame(raf)}}
+/* modal que nace de la tarjeta */
+var stopM=null,lastF=null,cur=null,zi=0;
+function openM(it,from){lastF=from;cur=it;var ov=$("ov"),sh=$("sh");
+ $("mname").textContent=it.n;$("msub").textContent=it.s;$("mdesc").textContent=it.d;
+ var tg=$("mtag");tg.replaceChildren();if(it.t)tg.appendChild(el("span","sticker",it.t));
+ var mh=$("mh");mh.replaceChildren();mh.appendChild(heart(it));
+ zi=0;sizes(it);
+ ov.classList.add("open");ov.setAttribute("aria-hidden","false");document.body.classList.add("lock");
+ var r=from.getBoundingClientRect();sh.style.transition="none";sh.style.opacity="0";sh.style.transform="none";
+ var s=sh.getBoundingClientRect(),dx=r.left+r.width/2-(s.left+s.width/2),dy=r.top+r.height/2-(s.top+s.height/2);
+ sh.style.transform="translate("+dx+"px,"+dy+"px) scale(.25)";sh.offsetWidth;
+ sh.style.transition="";sh.style.opacity="1";sh.style.transform="none";
+ if(stopM)stopM();stopM=spin($("mst"),it,true);$("cl").focus()}
+function closeM(){var ov=$("ov");ov.classList.remove("open");ov.setAttribute("aria-hidden","true");document.body.classList.remove("lock");
+ if(stopM){stopM();stopM=null}renderFav();if(lastF&&document.body.contains(lastF))lastF.focus()}
+function sizes(it){var tg=$("tg");tg.replaceChildren();
+ if(!it.z.length){tg.style.display="none";$("mprice").textContent="Consultar precio";$("mnote").textContent="Pregunta en barra por el precio de hoy.";return}
+ tg.style.display="flex";var th=el("div","thumb");tg.appendChild(th);var bs=[];
+ function pick(i,anim){zi=i;bs.forEach(function(b,k){b.setAttribute("aria-pressed",k===i)});
+  th.style.width=bs[i].offsetWidth+"px";th.style.transform="translateX("+(bs[i].offsetLeft-4)+"px)";
+  if(anim){th.classList.remove("sq");th.offsetWidth;th.classList.add("sq")}
+  $("mprice").textContent=q(it.z[i][1]);$("mnote").textContent=it.foam?"Agrega foam por +Q4":""}
+ it.z.forEach(function(z,i){var b=el("button",0,z[0]);b.type="button";b.addEventListener("click",function(){pick(i,true)});bs.push(b);tg.appendChild(b)});
+ requestAnimationFrame(function(){pick(0,false)})}
+$("cl").addEventListener("click",closeM);
+$("ov").addEventListener("click",function(e){if(e.target===$("ov"))closeM()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("ov").classList.contains("open"))closeM()});
+/* pills */
+var P=$("pills"),SL=$("sl");
+CATS.forEach(function(n){var b=el("button",0,n);b.type="button";b.setAttribute("aria-pressed",n===cat);
+ b.addEventListener("click",function(){cat=n;[].forEach.call(P.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b)});mv(b);render()});P.appendChild(b)});
+function mv(b){SL.style.width=b.offsetWidth+"px";SL.style.transform="translateX("+(b.offsetLeft-5)+"px)"}
+$("q").addEventListener("input",function(e){term=e.target.value.trim().toLowerCase().slice(0,40);e.target.parentNode.classList.toggle("has",!!term);render()});
+$("cta").addEventListener("click",function(){$("carta").scrollIntoView({behavior:"smooth"})});
+/* cookies */
+if(!ls("g","cl_consent"))$("ck").classList.add("show");
+function ok(v){ls("s","cl_consent",v);$("ck").classList.remove("show")}
+$("ckY").onclick=function(){ok("ok")};$("ckN").onclick=function(){ok("essential")};
+/* inicio */
+spin($("hst"),MENU[9],true);
+skeleton();renderFav();
+setTimeout(function(){render();mv(P.querySelector("button"))},650);
+window.addEventListener("resize",function(){mv(P.querySelector("[aria-pressed=true]"))});
+})();
+</script>
+</body>
+</html>
